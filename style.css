@@ -487,7 +487,8 @@ button {
 }
 
 .zigazo-container:hover .zigazo {
-  transform: scale(1.04);
+  opacity: 1;
+  transform: none;
 }
 
 .profile-photo-caption {

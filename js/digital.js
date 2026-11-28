@@ -114,7 +114,7 @@ window.DIGITAL_WORKS = [
   {
     "id": "digital10",
     "thumb": "images/Digital/アイコン/010_アニメーション.jpg",
-    "image": "images/Digital/絵/010_アニメーション.gif",
+    "image": "images/Digital/絵/010_アニメーション.mp4",
     "shortTitle": "アニメーション",
     "title": "アニメーション",
     "media": "",

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08080a">
+<title>Digital | 超人画像工房</title>
+<meta name="description" content="超人画像工房のデジタル作品一覧。イラスト・ロゴ・アニメーション等を収録。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="超人画像工房 | Atelier Übermensch">
+<meta property="og:title" content="Digital | 超人画像工房">
+<meta property="og:description" content="超人画像工房のデジタル作品一覧。イラスト・ロゴ・アニメーション等を収録。">
+<meta property="og:image" content="https://no4is4.github.io/images/thumbnail.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Digital | 超人画像工房">
+<meta name="twitter:description" content="超人画像工房のデジタル作品一覧。イラスト・ロゴ・アニメーション等を収録。">
+<meta name="twitter:image" content="https://no4is4.github.io/images/thumbnail.jpg">
+<link rel="icon" href="images/icon.jpg" type="image/jpeg">
+<link rel="apple-touch-icon" href="images/icon.jpg">
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@300;400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+<!-- Icons -->
+<link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+<!-- Custom Styles -->
+<link href="style.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+<div class="page-transition-overlay" aria-hidden="true"></div>
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top glass-nav">
+  <a class="navbar-brand" href="index.html">超人画像工房</a>
+  <button class="navbar-toggler" type="button" aria-controls="navbarSupportedContent1" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <div class="collapse navbar-collapse" id="navbarSupportedContent1">
+    <ul class="navbar-nav mr-auto">
+      <li class="nav-item">
+        <a class="nav-link" href="index.html#profile-section">profile</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="Concept.html">concept</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="Artwork.html">artwork</a>
+      </li>
+      <li class="nav-item active">
+        <a class="nav-link" href="Digital.html">digital <span class="sr-only">(current)</span></a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link nav-shop-link" href="https://no4is4.base.ec/" target="_blank" rel="noopener noreferrer">shop <i class="fa fa-external-link" aria-hidden="true"></i></a>
+      </li>
+    </ul>
+  </div>
+</nav>
+<noscript><div class="noscript-banner">このサイトの作品表示には JavaScript が必要です。ブラウザの設定で JavaScript を有効にしてご覧ください。</div></noscript>
+
+<div class="container-fluid no-padding page-content-fade">
+  <div class="page-section">
+    <h1>Digital</h1>
+    <p>デジタルアート・CGなど、デジタルメディアによる制作作品を収録しています。</p>
+  </div>
+
+  <!-- デジタル作品一覧グリッド（Artwork.html と同一スタイル・クリックで detail.html?type=digital&id=... へ遷移） -->
+  <main class="gallery-list-wrap">
+    <div class="header-grid" id="digital-grid"></div>
+    <p class="empty-gallery-msg" id="digital-empty" style="display: none;">デジタル作品は順次公開予定です。</p>
+  </main>
+
+  <!-- BASEショップ全体への導線 -->
+  <div class="base-banner-wrap">
+    <a href="https://no4is4.base.ec/" target="_blank" rel="noopener noreferrer" class="base-banner">
+      <div class="base-banner-badge">BASE</div>
+      <div class="base-banner-text">
+        <div class="base-banner-title">BASE | ONLINE SHOP</div>
+        <div class="base-banner-sub">銅版画エディション・原画作品を取り扱っています</div>
+      </div>
+    </a>
+  </div>
+</div>
+
+
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <div class="site-footer-brand">
+      <span class="site-footer-name">超人画像工房</span>
+      <span class="site-footer-sub">Atelier Übermensch</span>
+    </div>
+    <div class="site-footer-links">
+      <a href="https://x.com/Nepmaru" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><i class="fa fa-twitter" aria-hidden="true"></i> X</a>
+      <a href="https://www.instagram.com/no4is4/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa fa-instagram" aria-hidden="true"></i> Instagram</a>
+      <a href="https://no4is4.base.ec/" target="_blank" rel="noopener noreferrer" aria-label="BASE Shop"><i class="fa fa-shopping-bag" aria-hidden="true"></i> BASE</a>
+      <a href="mailto:n3ptun3maru@gmail.com" aria-label="Contact Email"><i class="fa fa-envelope-o" aria-hidden="true"></i> n3ptun3maru@gmail.com</a>
+    </div>
+    <p class="site-footer-copy">&copy; 超人画像工房 / 海</p>
+  </div>
+</footer>
+<script src="js/digital.js"></script>
+<script>
+(function() {
+  function revealPage() {
+    document.body.classList.remove('is-leaving');
+    document.body.classList.add('is-entered');
+  }
+
+  function navigateWithFade(url) {
+    document.body.classList.add('is-leaving');
+    setTimeout(function() { window.location.href = url; }, 260);
+  }
+
+  window.addEventListener('pageshow', revealPage);
+
+  document.addEventListener('DOMContentLoaded', function() {
+    var navToggler = document.querySelector('.navbar-toggler');
+    var navCollapse = document.getElementById('navbarSupportedContent1');
+    if (navToggler && navCollapse) {
+      navToggler.addEventListener('click', function() {
+        var isOpen = navCollapse.classList.toggle('show');
+        navToggler.setAttribute('aria-expanded', String(isOpen));
+      });
+    }
+
+    requestAnimationFrame(revealPage);
+
+    document.querySelectorAll('nav a[href]').forEach(function(link) {
+      link.addEventListener('click', function(e) {
+        var href = link.getAttribute('href') || '';
+        if (!href || href[0] === '#' || link.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || /^(https?:|mailto:|tel:|javascript:)/i.test(href)) {
+          return;
+        }
+        e.preventDefault();
+        navigateWithFade(href);
+      });
+    });
+
+    var data = Array.isArray(window.DIGITAL_WORKS) ? window.DIGITAL_WORKS : [];
+    var gridEl = document.getElementById('digital-grid');
+    var emptyEl = document.getElementById('digital-empty');
+    if (!gridEl) return;
+
+    if (!data.length) {
+      if (emptyEl) emptyEl.style.display = 'block';
+      return;
+    }
+
+    data.forEach(function(art, idx) {
+      var itemId = art.id || ('digital' + (idx + 1));
+      var rawThumb = (art.thumb || art.image || '').trim();
+      var ytMatch = rawThumb.match(/(?:youtube\.com\/(?:watch\?(?:[^#&]*&)?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+      var thumbSrc = ytMatch ? ('https://img.youtube.com/vi/' + ytMatch[1] + '/hqdefault.jpg') : rawThumb;
+      var shortTitle = (art.shortTitle || art.title || '').trim();
+      var rawUrl = (art.baseUrl || '').trim();
+      var isOnSale = /^https?:\/\//i.test(rawUrl);
+      var detailUrl = 'detail.html?type=digital&id=' + encodeURIComponent(itemId);
+
+      var thumbLink = document.createElement('a');
+      thumbLink.href = detailUrl;
+      thumbLink.className = 'grid-item';
+      if (shortTitle) thumbLink.setAttribute('aria-label', shortTitle);
+
+      if (thumbSrc) {
+        var thumbImg = document.createElement('img');
+        thumbImg.src = thumbSrc;
+        thumbImg.alt = shortTitle;
+        thumbImg.loading = 'lazy';
+        thumbImg.decoding = 'async';
+        thumbLink.appendChild(thumbImg);
+      }
+
+      if (isOnSale) {
+        var badge = document.createElement('span');
+        badge.className = 'sale-badge';
+        badge.textContent = '販売中';
+        thumbLink.appendChild(badge);
+      }
+
+      thumbLink.addEventListener('click', function(e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        navigateWithFade(detailUrl);
+      });
+
+      gridEl.appendChild(thumbLink);
+    });
+  });
+})();
+</script>
+</body>
+</html>

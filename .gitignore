@@ -1,0 +1,20 @@
+# BASE移行検証時の不要ファイル
+base_theme.html
+
+# ローカル専用の作品リスト管理ツール・メタ情報（公開不要）
+artwork_manager.html
+images/Analog/メタ/
+images/Digital/メタ/
+
+# 公開不要な未整理素材・バックアップ
+作品フォルダ/
+fonts/
+images/CG/
+images/OVGD.jpg
+images/デザフェス.jpg
+event.html
+
+# OS・エディタ自動生成ファイル
+.DS_Store
+Thumbs.db
+desktop.ini

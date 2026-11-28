@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08080a">
+<title>404 Not Found | 超人画像工房</title>
+<meta name="description" content="お探しのページは見つかりませんでした。超人画像工房（Atelier Übermensch）。">
+<link rel="icon" href="images/icon.jpg" type="image/jpeg">
+<link rel="apple-touch-icon" href="images/icon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@300;400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+<link href="style.css" rel="stylesheet" type="text/css">
+</head>
+<body class="is-entered">
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top glass-nav">
+  <a class="navbar-brand" href="index.html">超人画像工房</a>
+  <button class="navbar-toggler" type="button" aria-controls="navbarSupportedContent1" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <div class="collapse navbar-collapse" id="navbarSupportedContent1">
+    <ul class="navbar-nav mr-auto">
+      <li class="nav-item"><a class="nav-link" href="index.html#profile-section">profile</a></li>
+      <li class="nav-item"><a class="nav-link" href="Concept.html">concept</a></li>
+      <li class="nav-item"><a class="nav-link" href="Artwork.html">artwork</a></li>
+      <li class="nav-item"><a class="nav-link" href="Digital.html">digital</a></li>
+      <li class="nav-item"><a class="nav-link nav-shop-link" href="https://no4is4.base.ec/" target="_blank" rel="noopener noreferrer">shop <i class="fa fa-external-link" aria-hidden="true"></i></a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="error-404-section">
+  <div class="error-404-card">
+    <div class="error-404-code">404</div>
+    <h1>ページが見つかりませんでした</h1>
+    <p>URLが変更されたか、ページが移動・削除された可能性があります。</p>
+    <div class="error-404-actions">
+      <a href="index.html" class="concept-action-btn is-crimson">TOP へ戻る</a>
+      <a href="Artwork.html" class="concept-action-btn">ARTWORK 一覧</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <div class="site-footer-brand">
+      <span class="site-footer-name">超人画像工房</span>
+      <span class="site-footer-sub">Atelier Übermensch</span>
+    </div>
+    <div class="site-footer-links">
+      <a href="https://x.com/Nepmaru" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><i class="fa fa-twitter" aria-hidden="true"></i> X</a>
+      <a href="https://www.instagram.com/no4is4/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa fa-instagram" aria-hidden="true"></i> Instagram</a>
+      <a href="https://no4is4.base.ec/" target="_blank" rel="noopener noreferrer" aria-label="BASE Shop"><i class="fa fa-shopping-bag" aria-hidden="true"></i> BASE</a>
+      <a href="mailto:n3ptun3maru@gmail.com" aria-label="Contact Email"><i class="fa fa-envelope-o" aria-hidden="true"></i> n3ptun3maru@gmail.com</a>
+    </div>
+    <p class="site-footer-copy">&copy; 超人画像工房 / 海</p>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var t = document.querySelector('.navbar-toggler');
+  var c = document.getElementById('navbarSupportedContent1');
+  if (t && c) {
+    t.addEventListener('click', function() {
+      t.setAttribute('aria-expanded', String(c.classList.toggle('show')));
+    });
+  }
+});
+</script>
+</body>
+</html>

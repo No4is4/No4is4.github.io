@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08080a">
+<title>Artwork Detail | 超人画像工房</title>
+<meta name="description" content="超人画像工房の作品詳細。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="超人画像工房 | Atelier Übermensch">
+<meta property="og:title" content="Works | 超人画像工房">
+<meta property="og:description" content="超人画像工房の作品詳細。">
+<meta property="og:image" content="https://no4is4.github.io/images/thumbnail.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Works | 超人画像工房">
+<meta name="twitter:description" content="超人画像工房の作品詳細。">
+<meta name="twitter:image" content="https://no4is4.github.io/images/thumbnail.jpg">
+<link rel="icon" href="images/icon.jpg" type="image/jpeg">
+<link rel="apple-touch-icon" href="images/icon.jpg">
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@300;400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+<!-- Icons -->
+<link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+<!-- Custom Styles -->
+<link href="style.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+<div class="page-transition-overlay" aria-hidden="true"></div>
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top glass-nav">
+  <a class="navbar-brand" href="index.html">超人画像工房</a>
+  <button class="navbar-toggler" type="button" aria-controls="navbarSupportedContent1" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <div class="collapse navbar-collapse" id="navbarSupportedContent1">
+    <ul class="navbar-nav mr-auto">
+      <li class="nav-item">
+        <a class="nav-link" href="index.html#profile-section">profile</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="Concept.html">concept</a>
+      </li>
+      <li class="nav-item" id="nav-item-artwork">
+        <a class="nav-link" href="Artwork.html">artwork</a>
+      </li>
+      <li class="nav-item" id="nav-item-digital">
+        <a class="nav-link" href="Digital.html">digital</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link nav-shop-link" href="https://no4is4.base.ec/" target="_blank" rel="noopener noreferrer">shop <i class="fa fa-external-link" aria-hidden="true"></i></a>
+      </li>
+    </ul>
+  </div>
+</nav>
+<noscript><div class="noscript-banner">このサイトの作品表示には JavaScript が必要です。ブラウザの設定で JavaScript を有効にしてご覧ください。</div></noscript>
+
+<div class="container-fluid no-padding page-content-fade">
+  <!-- 作品詳細プレビュー（Artwork / Digital 共用） -->
+  <main class="introduction-section detail-page-main" id="gallery-viewer">
+    <button type="button" class="nav-arrow prev-arrow" id="gallery-prev" aria-label="前の作品へ"><i class="fa fa-chevron-left"></i></button>
+    <button type="button" class="nav-arrow next-arrow" id="gallery-next" aria-label="次の作品へ"><i class="fa fa-chevron-right"></i></button>
+    <div id="artwork-items-container" class="artwork-items-container"></div>
+
+    <!-- 現在の作品を中心に左右数個を表示するミニアイコンバー -->
+    <div class="viewer-thumb-strip" id="viewer-thumb-strip" aria-label="前後の作品へ切り替え"></div>
+
+    <!-- 一覧へ戻る・URLコピー -->
+    <div class="detail-bottom-actions">
+      <a href="Artwork.html" class="back-to-list-btn" id="back-to-list-btn">
+        <i class="fa fa-th-large" aria-hidden="true"></i>
+        <span id="back-to-list-label">ARTWORK 一覧へ戻る</span>
+      </a>
+      <button type="button" class="copy-url-btn" id="copy-url-btn" aria-label="この作品のURLをコピー">
+        <i class="fa fa-link" aria-hidden="true"></i>
+        <span id="copy-url-label">URLをコピー</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- BASEショップ全体への導線 -->
+  <div class="base-banner-wrap">
+    <a href="https://no4is4.base.ec/" target="_blank" rel="noopener noreferrer" class="base-banner">
+      <div class="base-banner-badge">BASE</div>
+      <div class="base-banner-text">
+        <div class="base-banner-title">BASE | ONLINE SHOP</div>
+        <div class="base-banner-sub">銅版画エディション・原画作品を取り扱っています</div>
+      </div>
+    </a>
+  </div>
+</div>
+
+
+
+<!-- 作品拡大ライトボックス（1段階拡大＋ホイール上下移動・ドラッグ対応） -->
+<div class="artwork-lightbox" id="artwork-lightbox" role="dialog" aria-modal="true" aria-label="作品拡大表示" hidden>
+  <div class="lightbox-toolbar" id="lightbox-toolbar">
+    <button type="button" class="lightbox-tool-btn is-level" id="lb-zoom-toggle" aria-label="拡大切り替え">拡大 (200%)</button>
+    <button type="button" class="lightbox-tool-btn is-close" id="lightbox-close-btn" aria-label="拡大表示を閉じる">&times;</button>
+  </div>
+  <div class="lightbox-stage" id="lightbox-stage">
+    <img src="" alt="" class="lightbox-img" id="lightbox-img" draggable="false">
+  </div>
+  <div class="lightbox-bottom">
+    <p class="lightbox-caption" id="lightbox-caption"></p>
+    <p class="lightbox-hint">画像クリックで拡大／等倍切替・拡大中はホイールで上下移動（ドラッグ移動可）</p>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <div class="site-footer-brand">
+      <span class="site-footer-name">超人画像工房</span>
+      <span class="site-footer-sub">Atelier Übermensch</span>
+    </div>
+    <div class="site-footer-links">
+      <a href="https://x.com/Nepmaru" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><i class="fa fa-twitter" aria-hidden="true"></i> X</a>
+      <a href="https://www.instagram.com/no4is4/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa fa-instagram" aria-hidden="true"></i> Instagram</a>
+      <a href="https://no4is4.base.ec/" target="_blank" rel="noopener noreferrer" aria-label="BASE Shop"><i class="fa fa-shopping-bag" aria-hidden="true"></i> BASE</a>
+      <a href="mailto:n3ptun3maru@gmail.com" aria-label="Contact Email"><i class="fa fa-envelope-o" aria-hidden="true"></i> n3ptun3maru@gmail.com</a>
+    </div>
+    <p class="site-footer-copy">&copy; 超人画像工房 / 海</p>
+  </div>
+</footer>
+<script src="js/artworks.js"></script>
+<script src="js/digital.js"></script>
+<script>
+(function() {
+  function revealPage() {
+    document.body.classList.remove('is-leaving');
+    document.body.classList.add('is-entered');
+  }
+
+  function navigateWithFade(url) {
+    document.body.classList.add('is-leaving');
+    setTimeout(function() { window.location.href = url; }, 260);
+  }
+
+  window.addEventListener('pageshow', revealPage);
+
+  document.addEventListener('DOMContentLoaded', function() {
+    var navToggler = document.querySelector('.navbar-toggler');
+    var navCollapse = document.getElementById('navbarSupportedContent1');
+    if (navToggler && navCollapse) {
+      navToggler.addEventListener('click', function() {
+        var isOpen = navCollapse.classList.toggle('show');
+        navToggler.setAttribute('aria-expanded', String(isOpen));
+      });
+    }
+
+    requestAnimationFrame(revealPage);
+
+    var params = new URLSearchParams(window.location.search);
+    var isDigital = params.get('type') === 'digital';
+    var data = isDigital
+      ? (Array.isArray(window.DIGITAL_WORKS) ? window.DIGITAL_WORKS : [])
+      : (Array.isArray(window.ARTWORKS) ? window.ARTWORKS : []);
+
+    // ナビバーのアクティブ表示と「一覧へ戻る」リンク先を切り替え
+    var navArtwork = document.getElementById('nav-item-artwork');
+    var navDigital = document.getElementById('nav-item-digital');
+    var backBtn = document.getElementById('back-to-list-btn');
+    var backLabel = document.getElementById('back-to-list-label');
+
+    if (isDigital) {
+      if (navDigital) navDigital.classList.add('active');
+      if (backBtn) backBtn.setAttribute('href', 'Digital.html');
+      if (backLabel) backLabel.textContent = 'DIGITAL 一覧へ戻る';
+    } else {
+      if (navArtwork) navArtwork.classList.add('active');
+    }
+
+    // 内部リンク遷移フェード
+    document.querySelectorAll('nav a[href], #back-to-list-btn').forEach(function(link) {
+      link.addEventListener('click', function(e) {
+        var href = link.getAttribute('href') || '';
+        if (!href || href[0] === '#' || link.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || /^(https?:|mailto:|tel:|javascript:)/i.test(href)) {
+          return;
+        }
+        e.preventDefault();
+        navigateWithFade(href);
+      });
+    });
+
+    var itemsContainer = document.getElementById('artwork-items-container');
+    var stripEl = document.getElementById('viewer-thumb-strip');
+    var prevBtn = document.getElementById('gallery-prev');
+    var nextBtn = document.getElementById('gallery-next');
+
+    if (!data.length || !itemsContainer) return;
+
+    var previewItems = [];
+    var currentIndex = 0;
+
+    function getSideCount() {
+      return window.innerWidth <= 576 ? 2 : 3;
+    }
+
+    function parseYouTubeUrl(url) {
+      var s = String(url || '').trim();
+      if (!s) return null;
+      var m = s.match(/(?:youtube\.com\/(?:watch\?(?:[^#&]*&)?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+      if (!m) return null;
+      return {
+        id: m[1],
+        isShorts: /youtube\.com\/shorts\//i.test(s),
+        embedUrl: 'https://www.youtube.com/embed/' + m[1] + '?rel=0',
+        thumbUrl: 'https://img.youtube.com/vi/' + m[1] + '/hqdefault.jpg'
+      };
+    }
+
+    function isLocalVideoPath(path) {
+      return /\.(mp4|webm|ogg)(\?.*)?$/i.test(String(path || '').trim());
+    }
+
+    function getSaleState(rawVal) {
+      var val = (rawVal || '').trim();
+      if (!val) return { type: 'none', url: '' };
+      if (/^https?:\/\//i.test(val)) return { type: 'sale', url: val };
+      return { type: 'soldout', url: '' };
+    }
+
+    var requestedId = params.get('id') || '';
+    var initialIndex = 0;
+    var defaultPrefix = isDigital ? 'digital' : 'caption';
+
+    data.forEach(function(art, idx) {
+      var itemId = art.id || (defaultPrefix + (idx + 1));
+      if (requestedId && itemId === requestedId) {
+        initialIndex = idx;
+      }
+
+      var imageSrc = (art.image || art.thumb || '').trim();
+      var fullTitle = (art.title || art.shortTitle || '').trim();
+      var descText = (art.description || '').trim();
+      var saleState = getSaleState(art.baseUrl);
+
+      var itemEl = document.createElement('div');
+      itemEl.className = 'item';
+      itemEl.id = itemId;
+
+      var imgWrap = document.createElement('div');
+      imgWrap.className = 'preview-image';
+      var ytInfo = parseYouTubeUrl(imageSrc);
+      if (ytInfo) {
+        imgWrap.classList.add('is-video');
+        if (ytInfo.isShorts) imgWrap.classList.add('is-shorts');
+        var vWrap = document.createElement('div');
+        vWrap.className = 'preview-video-wrap' + (ytInfo.isShorts ? ' is-shorts' : '');
+        var iframe = document.createElement('iframe');
+        iframe.className = 'preview-video-iframe';
+        iframe.setAttribute('data-embed-src', ytInfo.embedUrl);
+        iframe.setAttribute('title', fullTitle || 'YouTube video');
+        iframe.setAttribute('frameborder', '0');
+        iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+        iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+        iframe.setAttribute('allowfullscreen', '');
+        vWrap.appendChild(iframe);
+        imgWrap.appendChild(vWrap);
+      } else if (isLocalVideoPath(imageSrc)) {
+        imgWrap.classList.add('is-video');
+        var vid = document.createElement('video');
+        vid.className = 'preview-local-video';
+        vid.src = imageSrc;
+        vid.controls = true;
+        vid.playsInline = true;
+        vid.loop = true;
+        imgWrap.appendChild(vid);
+      } else if (imageSrc) {
+        imgWrap.classList.add('is-zoomable');
+        var fullImg = document.createElement('img');
+        fullImg.setAttribute('data-src', imageSrc);
+        fullImg.decoding = 'async';
+        fullImg.alt = fullTitle;
+        fullImg.title = 'クリックで拡大表示';
+        fullImg.draggable = false;
+        fullImg.addEventListener('click', function() {
+          openLightbox(imageSrc, fullTitle);
+        });
+        imgWrap.appendChild(fullImg);
+        var zoomHint = document.createElement('span');
+        zoomHint.className = 'preview-zoom-hint';
+        zoomHint.setAttribute('aria-hidden', 'true');
+        zoomHint.innerHTML = '<i class="fa fa-search-plus"></i>';
+        imgWrap.appendChild(zoomHint);
+      }
+
+      var textWrap = document.createElement('div');
+      textWrap.className = 'preview-text';
+
+      if (saleState.type !== 'none') {
+        var statusEl = document.createElement('div');
+        statusEl.className = 'preview-sale-status' + (saleState.type === 'soldout' ? ' is-soldout' : '');
+        statusEl.textContent = saleState.type === 'sale' ? '販売中' : 'SOLD OUT';
+        textWrap.appendChild(statusEl);
+      }
+
+      var counterEl = document.createElement('div');
+      counterEl.className = 'item-counter';
+      counterEl.textContent = (idx + 1) + ' / ' + data.length;
+      textWrap.appendChild(counterEl);
+
+      var titleEl = document.createElement('h1');
+      titleEl.className = 'caption';
+      titleEl.textContent = fullTitle;
+      textWrap.appendChild(titleEl);
+
+      var metaEntries = isDigital
+        ? [
+            { label: 'year', value: (art.year || '').trim() },
+            { label: 'media', value: (art.media || '').trim() }
+          ]
+        : [
+            { label: 'year', value: (art.year || '').trim() },
+            { label: 'media', value: (art.media || '').trim() },
+            { label: 'size', value: (art.size || '').trim() },
+            { label: 'ED', value: (art.ed || '').trim() }
+          ];
+      metaEntries = metaEntries.filter(function(entry) { return !!entry.value; });
+
+      if (metaEntries.length) {
+        var metaList = document.createElement('dl');
+        metaList.className = 'artwork-meta';
+        metaEntries.forEach(function(entry) {
+          var row = document.createElement('div');
+          row.className = 'artwork-meta-row';
+          var dt = document.createElement('dt');
+          dt.textContent = entry.label;
+          var dd = document.createElement('dd');
+          dd.textContent = entry.value;
+          row.appendChild(dt);
+          row.appendChild(dd);
+          metaList.appendChild(row);
+        });
+        textWrap.appendChild(metaList);
+      }
+
+      if (descText) {
+        var descEl = document.createElement('div');
+        descEl.className = 'desc';
+        descEl.textContent = descText;
+        textWrap.appendChild(descEl);
+      }
+
+      if (saleState.type === 'sale') {
+        var ctaWrap = document.createElement('div');
+        ctaWrap.className = 'base-item-cta';
+        var shopLink = document.createElement('a');
+        shopLink.href = saleState.url;
+        shopLink.target = '_blank';
+        shopLink.rel = 'noopener noreferrer';
+        shopLink.className = 'base-item-btn';
+        shopLink.innerHTML = '<span class="base-item-badge">BASE</span><span>販売ページを見る <i class="fa fa-external-link" aria-hidden="true"></i></span>';
+        ctaWrap.appendChild(shopLink);
+        textWrap.appendChild(ctaWrap);
+      }
+
+      itemEl.appendChild(imgWrap);
+      itemEl.appendChild(textWrap);
+      itemsContainer.appendChild(itemEl);
+      previewItems.push(itemEl);
+    });
+
+    function renderThumbStrip() {
+      if (!stripEl) return;
+      stripEl.innerHTML = '';
+      var total = data.length;
+      var side = getSideCount();
+      var start = total <= side * 2 + 1 ? -Math.floor((total - 1) / 2) : -side;
+      var end = total <= side * 2 + 1 ? total - 1 + start : side;
+
+      for (var offset = start; offset <= end; offset++) {
+        (function(o) {
+          var targetIdx = ((currentIndex + o) % total + total) % total;
+          var art = data[targetIdx];
+          var shortTitle = (art.shortTitle || art.title || '').trim();
+
+          var miniBtn = document.createElement('button');
+          miniBtn.type = 'button';
+          miniBtn.className = 'viewer-thumb-btn' + (o === 0 ? ' is-active' : '');
+          miniBtn.title = shortTitle;
+          miniBtn.setAttribute('aria-label', shortTitle + ' を表示');
+
+          var rawMini = (art.thumb || art.image || '').trim();
+          var miniYt = parseYouTubeUrl(rawMini);
+          var miniSrc = miniYt ? miniYt.thumbUrl : rawMini;
+          if (miniSrc) {
+            var miniImg = document.createElement('img');
+            miniImg.src = miniSrc;
+            miniImg.alt = shortTitle;
+            miniBtn.appendChild(miniImg);
+          }
+
+          miniBtn.addEventListener('click', function() { showItem(targetIdx, true); });
+          stripEl.appendChild(miniBtn);
+        })(offset);
+      }
+    }
+
+    function showItem(index, updateUrl) {
+      currentIndex = ((index % previewItems.length) + previewItems.length) % previewItems.length;
+      var totalItems = previewItems.length;
+      var prevIdx = (currentIndex - 1 + totalItems) % totalItems;
+      var nextIdx = (currentIndex + 1) % totalItems;
+      previewItems.forEach(function(el, i) {
+        var isActive = i === currentIndex;
+        el.classList.toggle('active', isActive);
+        if (isActive || i === prevIdx || i === nextIdx) {
+          var lazyImg = el.querySelector('img[data-src]');
+          if (lazyImg && !lazyImg.getAttribute('src')) {
+            lazyImg.setAttribute('src', lazyImg.getAttribute('data-src'));
+          }
+        }
+        var iframe = el.querySelector('iframe[data-embed-src]');
+        if (iframe) {
+          if (isActive) {
+            if (iframe.getAttribute('src') !== iframe.getAttribute('data-embed-src')) {
+              iframe.setAttribute('src', iframe.getAttribute('data-embed-src'));
+            }
+          } else if (iframe.getAttribute('src')) {
+            iframe.removeAttribute('src');
+          }
+        }
+        var vid = el.querySelector('video');
+        if (vid && !isActive) {
+          try { vid.pause(); } catch (e) {}
+        }
+      });
+      renderThumbStrip();
+
+      var activeArt = data[currentIndex];
+      var activeId = activeArt.id || (defaultPrefix + (currentIndex + 1));
+      var activeTitle = (activeArt.shortTitle || activeArt.title || (isDigital ? 'Digital' : 'Artwork')).replace(/\n/g, ' ');
+      document.title = activeTitle + ' | 超人画像工房';
+
+      if (updateUrl && window.history && window.history.replaceState) {
+        try {
+          var query = (isDigital ? '?type=digital&id=' : '?id=') + encodeURIComponent(activeId);
+          window.history.replaceState(null, '', window.location.pathname + query);
+        } catch (err) {}
+      }
+    }
+
+    showItem(initialIndex, false);
+
+    var copyUrlBtn = document.getElementById('copy-url-btn');
+    var copyUrlLabel = document.getElementById('copy-url-label');
+    if (copyUrlBtn) {
+      copyUrlBtn.addEventListener('click', function() {
+        var activeArt = data[currentIndex] || {};
+        var activeId = activeArt.id || (defaultPrefix + (currentIndex + 1));
+        var shareUrl = window.location.href;
+        try {
+          shareUrl = new URL('share/' + encodeURIComponent(activeId) + '.html', window.location.href).href;
+        } catch (err) {}
+        function markCopied() {
+          if (copyUrlLabel) copyUrlLabel.textContent = 'コピーしました';
+          copyUrlBtn.classList.add('is-copied');
+          clearTimeout(copyUrlBtn._t);
+          copyUrlBtn._t = setTimeout(function() {
+            if (copyUrlLabel) copyUrlLabel.textContent = 'URLをコピー';
+            copyUrlBtn.classList.remove('is-copied');
+          }, 2200);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).then(markCopied).catch(function() {
+            prompt('この作品のURL:', shareUrl);
+          });
+        } else {
+          prompt('この作品のURL:', shareUrl);
+        }
+      });
+    }
+
+    window.addEventListener('resize', renderThumbStrip);
+    if (prevBtn) prevBtn.addEventListener('click', function() { showItem(currentIndex - 1, true); });
+    if (nextBtn) nextBtn.addEventListener('click', function() { showItem(currentIndex + 1, true); });
+
+    // スマホスワイプ切り替え
+    var touchStartX = 0;
+    var touchStartY = 0;
+    itemsContainer.addEventListener('touchstart', function(e) {
+      if (!e.touches.length) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    itemsContainer.addEventListener('touchend', function(e) {
+      if (!e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - touchStartX;
+      var dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+        showItem(currentIndex + (dx < 0 ? 1 : -1), true);
+      }
+    }, { passive: true });
+
+    var lightboxEl = document.getElementById('artwork-lightbox');
+    var lightboxStage = document.getElementById('lightbox-stage');
+    var lightboxImg = document.getElementById('lightbox-img');
+    var lightboxCap = document.getElementById('lightbox-caption');
+    var lightboxCloseBtn = document.getElementById('lightbox-close-btn');
+    var lbZoomToggleBtn = document.getElementById('lb-zoom-toggle');
+
+    var ZOOM_LEVEL = 2.0;
+    var lbState = {
+      zoomed: false,
+      tx: 0,
+      ty: 0,
+      dragging: false,
+      moved: false,
+      startX: 0,
+      startY: 0,
+      startTx: 0,
+      startTy: 0
+    };
+
+    function clampLbPan() {
+      if (!lightboxImg || !lightboxStage) return;
+      if (!lbState.zoomed) {
+        lbState.tx = 0;
+        lbState.ty = 0;
+        return;
+      }
+      var stageRect = lightboxStage.getBoundingClientRect();
+      var baseW = lightboxImg.offsetWidth || stageRect.width;
+      var baseH = lightboxImg.offsetHeight || stageRect.height;
+      var maxX = Math.max(0, (baseW * ZOOM_LEVEL - stageRect.width) / 2 + 24);
+      var maxY = Math.max(0, (baseH * ZOOM_LEVEL - stageRect.height) / 2 + 24);
+      if (lbState.tx > maxX) lbState.tx = maxX;
+      if (lbState.tx < -maxX) lbState.tx = -maxX;
+      if (lbState.ty > maxY) lbState.ty = maxY;
+      if (lbState.ty < -maxY) lbState.ty = -maxY;
+    }
+
+    function applyLbTransform(animate) {
+      if (!lightboxImg) return;
+      clampLbPan();
+      var scale = lbState.zoomed ? ZOOM_LEVEL : 1;
+      lightboxImg.style.transition = animate ? 'transform 0.22s ease' : 'none';
+      lightboxImg.style.transform = 'translate3d(' + lbState.tx + 'px, ' + lbState.ty + 'px, 0) scale(' + scale + ')';
+      if (lbZoomToggleBtn) lbZoomToggleBtn.textContent = lbState.zoomed ? '等倍に戻す' : '拡大 (200%)';
+      if (lightboxStage) {
+        lightboxStage.classList.toggle('is-zoomed', lbState.zoomed);
+        lightboxStage.classList.toggle('is-dragging', lbState.dragging);
+      }
+    }
+
+    function setLbZoom(zoomed, animate) {
+      lbState.zoomed = !!zoomed;
+      if (!lbState.zoomed) {
+        lbState.tx = 0;
+        lbState.ty = 0;
+      }
+      applyLbTransform(animate);
+    }
+
+    function openLightbox(src, title) {
+      if (!lightboxEl || !lightboxImg) return;
+      lightboxImg.src = src;
+      lightboxImg.alt = title || '';
+      if (lightboxCap) lightboxCap.textContent = title || '';
+      setLbZoom(false, false);
+      lightboxEl.hidden = false;
+      requestAnimationFrame(function() { lightboxEl.classList.add('is-open'); });
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      if (!lightboxEl || lightboxEl.hidden) return;
+      lightboxEl.classList.remove('is-open');
+      document.body.style.overflow = '';
+      setTimeout(function() {
+        lightboxEl.hidden = true;
+        if (lightboxImg) lightboxImg.src = '';
+        setLbZoom(false, false);
+      }, 180);
+    }
+
+    if (lbZoomToggleBtn) lbZoomToggleBtn.addEventListener('click', function() { setLbZoom(!lbState.zoomed, true); });
+    if (lightboxCloseBtn) lightboxCloseBtn.addEventListener('click', closeLightbox);
+
+    // 拡大中はホイールで上下移動（拡大機能はなし）
+    if (lightboxStage) {
+      lightboxStage.addEventListener('wheel', function(e) {
+        if (lightboxEl.hidden || !lbState.zoomed) return;
+        e.preventDefault();
+        lbState.ty -= e.deltaY * 0.85;
+        if (Math.abs(e.deltaX) > 0) lbState.tx -= e.deltaX * 0.85;
+        applyLbTransform(false);
+      }, { passive: false });
+
+      lightboxStage.addEventListener('click', function(e) {
+        if (e.target === lightboxStage && !lbState.moved) closeLightbox();
+      });
+    }
+
+    if (lightboxImg) {
+      lightboxImg.addEventListener('mousedown', function(e) {
+        if (e.button !== 0) return;
+        e.preventDefault();
+        lbState.dragging = true;
+        lbState.moved = false;
+        lbState.startX = e.clientX;
+        lbState.startY = e.clientY;
+        lbState.startTx = lbState.tx;
+        lbState.startTy = lbState.ty;
+        applyLbTransform(false);
+      });
+
+      window.addEventListener('mousemove', function(e) {
+        if (!lbState.dragging) return;
+        var dx = e.clientX - lbState.startX;
+        var dy = e.clientY - lbState.startY;
+        if (Math.abs(dx) > 4 || Math.abs(dy) > 4) lbState.moved = true;
+        if (lbState.zoomed) {
+          lbState.tx = lbState.startTx + dx;
+          lbState.ty = lbState.startTy + dy;
+          applyLbTransform(false);
+        }
+      });
+
+      window.addEventListener('mouseup', function() {
+        if (!lbState.dragging) return;
+        lbState.dragging = false;
+        applyLbTransform(false);
+      });
+
+      lightboxImg.addEventListener('click', function(e) {
+        e.stopPropagation();
+        if (lbState.moved) { lbState.moved = false; return; }
+        setLbZoom(!lbState.zoomed, true);
+      });
+
+      // スマホ：タップで1段階拡大切替・拡大中は1本指ドラッグ移動
+      lightboxImg.addEventListener('touchstart', function(e) {
+        if (e.touches.length !== 1) return;
+        lbState.dragging = true;
+        lbState.moved = false;
+        lbState.startX = e.touches[0].clientX;
+        lbState.startY = e.touches[0].clientY;
+        lbState.startTx = lbState.tx;
+        lbState.startTy = lbState.ty;
+      }, { passive: true });
+
+      lightboxImg.addEventListener('touchmove', function(e) {
+        if (!lbState.dragging || e.touches.length !== 1 || !lbState.zoomed) return;
+        e.preventDefault();
+        var dx = e.touches[0].clientX - lbState.startX;
+        var dy = e.touches[0].clientY - lbState.startY;
+        if (Math.abs(dx) > 4 || Math.abs(dy) > 4) lbState.moved = true;
+        lbState.tx = lbState.startTx + dx;
+        lbState.ty = lbState.startTy + dy;
+        applyLbTransform(false);
+      }, { passive: false });
+
+      lightboxImg.addEventListener('touchend', function() {
+        lbState.dragging = false;
+      });
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeLightbox();
+        return;
+      }
+      if (lightboxEl && !lightboxEl.hidden) return;
+      if (e.key === 'ArrowLeft') showItem(currentIndex - 1, true);
+      else if (e.key === 'ArrowRight') showItem(currentIndex + 1, true);
+    });
+  });
+})();
+</script>
+</body>
+</html>

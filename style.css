@@ -301,6 +301,7 @@ button {
 }
 
 .responsive-gif {
+  pointer-events: none;
   position: fixed;
   top: 56px;
   left: 0;
